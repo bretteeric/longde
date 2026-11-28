@@ -109,6 +109,9 @@ function renderHome() {
     }
     const gd = ACTS.find((a) => a.id === "guangmingdeng-2027");
     if (gd && gd.progress) rows.push('<div class="mini-row"><span class="k">光明燈尚可認供</span><span class="v">' + (gd.progress.target - gd.progress.current) + "<small>盞</small></span></div>");
+    if (laba && laba.workforce && laba.workforce.short) {
+      rows.push('<div class="mini-row"><span class="k">臘八粥工作人員 · 尚缺</span><span class="v">' + laba.workforce.short + "<small>人次</small></span></div>");
+    }
     rows.push('<div class="mini-row"><span class="k">資料更新</span><span class="v" style="font-size:15px">' + esc(SITE.updated || "") + "</span></div>");
     panel.innerHTML = rows.join("");
   }
